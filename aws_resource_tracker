@@ -1,0 +1,45 @@
+#!/bin/bash
+
+
+##########################################
+# Author : SAMI UR REHMAN
+# DATE : 28/02/2026
+#
+# VERSION : V1 
+#
+# THIS SCRIPT WILL REPORT THE AWS RESOURCE USAGE 
+##########################################
+
+
+# AWS S3
+# AWS LAMDA
+# AWS EC2
+# AWS IAM Users 
+
+#!/bin/bash
+set -e
+
+echo "=============================="
+echo "ALL S3 BUCKETS:"
+echo "------------------------------"
+aws s3 ls | awk '{print $3}'
+
+echo
+echo "=============================="
+echo "ALL EC2 INSTANCES:"
+echo "------------------------------"
+aws ec2 describe-instances --query 'Reservations[].Instances[].InstanceId'
+
+echo
+echo "=============================="
+echo "ALL LAMBDA FUNCTIONS:"
+echo "------------------------------"
+aws lambda list-functions --query 'Functions[].FunctionName'
+
+echo
+echo "=============================="
+echo "ALL IAM USERS:"
+echo "------------------------------"
+aws iam list-users --query 'Users[].UserName'
+
+echo "=============================="
